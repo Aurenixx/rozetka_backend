@@ -1,0 +1,23 @@
+# Скомпилированный код и пакеты (.NET)
+bin/
+obj/
+/packages/
+riderModule.iml
+/_ReSharper.Caches/
+
+# Локальные базы данных (SQLite) — ИХ НЕЛЬЗЯ В ГИТ
+*.db
+*.db-shm
+*.db-wal
+
+# Настройки Rider и IDE
+/shelf/
+/workspace.xml
+/.idea.*/
+/modules.xml
+/contentModel.xml
+/projectSettingsUpdater.xml
+/httpRequests/
+/queries/
+/dataSources/
+/dataSources.local.xml

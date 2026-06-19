@@ -1,0 +1,158 @@
+@backend_rozetka_HostAddress = http://localhost:5217
+@adminToken = paste_admin_token_here
+@customerToken = paste_customer_token_here
+
+### Login as seeded admin
+POST {{backend_rozetka_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@example.com",
+  "password": "Admin123!"
+}
+
+### Register customer
+POST {{backend_rozetka_HostAddress}}/api/auth/register
+Content-Type: application/json
+
+{
+  "firstName": "Ivan",
+  "lastName": "Petrov",
+  "email": "ivan@example.com",
+  "password": "StrongPass123!",
+  "phoneNumber": "+380501234567"
+}
+
+### Get current customer profile
+GET {{backend_rozetka_HostAddress}}/api/customers/me
+Authorization: Bearer {{customerToken}}
+Accept: application/json
+
+### Get all customers, admin only
+GET {{backend_rozetka_HostAddress}}/api/customers
+Authorization: Bearer {{adminToken}}
+Accept: application/json
+
+### Get categories
+GET {{backend_rozetka_HostAddress}}/api/categories
+Accept: application/json
+
+### Create category, admin only
+POST {{backend_rozetka_HostAddress}}/api/categories
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "Smartphones",
+  "description": "Mobile phones and accessories",
+  "imageUrl": "https://cdn.example.com/cats/phones.jpg",
+  "parentCategoryId": null
+}
+
+### Get category by id
+GET {{backend_rozetka_HostAddress}}/api/categories/1
+Accept: application/json
+
+### Update category, admin only
+PUT {{backend_rozetka_HostAddress}}/api/categories/1
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "Mobile Phones",
+  "description": "Smartphones, phones and accessories",
+  "imageUrl": "https://cdn.example.com/cats/phones.jpg",
+  "parentCategoryId": null
+}
+
+### Get products with filters
+GET {{backend_rozetka_HostAddress}}/api/products?categoryId=1&search=iphone&minPrice=1000&maxPrice=50000&page=1&pageSize=20&sortBy=price_asc
+Accept: application/json
+
+### Create product, admin only
+POST {{backend_rozetka_HostAddress}}/api/products
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "name": "iPhone 15 Pro 256GB",
+  "description": "Apple flagship smartphone",
+  "price": 42999.00,
+  "stock": 15,
+  "brand": "Apple",
+  "categoryId": 1
+}
+
+### Get product by id
+GET {{backend_rozetka_HostAddress}}/api/products/1
+Accept: application/json
+
+### Update product, admin only, all fields optional
+PUT {{backend_rozetka_HostAddress}}/api/products/1
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "price": 41999.00,
+  "stock": 14,
+  "isActive": true
+}
+
+### Get product reviews
+GET {{backend_rozetka_HostAddress}}/api/products/1/reviews
+Accept: application/json
+
+### Create product review
+POST {{backend_rozetka_HostAddress}}/api/products/1/reviews
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "rating": 5,
+  "comment": "Great phone"
+}
+
+### Create order
+POST {{backend_rozetka_HostAddress}}/api/orders
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "deliveryAddress": "Kharkiv, Sumska street, 1",
+  "comment": "Call before delivery",
+  "items": [
+    { "productId": 1, "quantity": 1 }
+  ]
+}
+
+### My orders
+GET {{backend_rozetka_HostAddress}}/api/orders
+Authorization: Bearer {{customerToken}}
+Accept: application/json
+
+### Order details
+GET {{backend_rozetka_HostAddress}}/api/orders/1
+Authorization: Bearer {{customerToken}}
+Accept: application/json
+
+### Update order status, admin only
+PATCH {{backend_rozetka_HostAddress}}/api/orders/1/status
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "status": "Shipped"
+}
+
+### All orders, admin only
+GET {{backend_rozetka_HostAddress}}/api/orders/all?status=Shipped&page=1&pageSize=20
+Authorization: Bearer {{adminToken}}
+Accept: application/json
+
+### Soft delete product, admin only
+DELETE {{backend_rozetka_HostAddress}}/api/products/1
+Authorization: Bearer {{adminToken}}
+
+### Delete category, admin only
+DELETE {{backend_rozetka_HostAddress}}/api/categories/1
+Authorization: Bearer {{adminToken}}
