@@ -11,4 +11,6 @@ public interface ICategoriesService
     Task<Category> AddCategoryAsync(Category category);
     Task UpdateCategoryAsync(Category category);
     Task DeleteCategoryAsync(Category category);
+    Task<bool> HasProductsAsync(int categoryId);
+    Task<bool> HasSubcategoriesAsync(int categoryId);
 }

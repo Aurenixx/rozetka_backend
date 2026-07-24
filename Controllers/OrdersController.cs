@@ -119,7 +119,13 @@ public sealed class OrdersController(IOrdersService ordersService) : ControllerB
             order.CreatedAt,
             order.Items.Sum(item => item.Quantity),
             order.CustomerId,
-            order.Customer?.Email ?? string.Empty)));
+            order.Customer?.Email ?? string.Empty,
+            order.Items.Select(item => new OrderItemResponse(
+                item.ProductId,
+                item.Product?.Name ?? string.Empty,
+                item.Product?.Images.FirstOrDefault(image => image.IsMain)?.ImageUrl ?? item.Product?.ImageUrl,
+                item.Quantity,
+                item.UnitPrice)).ToList())));
     }
 
     private static OrderSummaryResponse ToSummaryResponse(Order order)

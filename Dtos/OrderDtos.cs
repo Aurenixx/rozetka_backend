@@ -46,4 +46,5 @@ public sealed record AdminOrderResponse(
     DateTime CreatedAt,
     int ItemCount,
     int CustomerId,
-    string CustomerEmail);
+    string CustomerEmail,
+    IReadOnlyList<OrderItemResponse> Items);

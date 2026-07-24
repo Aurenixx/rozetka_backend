@@ -91,6 +91,8 @@ public sealed class OrdersService(RozetkaDbContext context) : IOrdersService
         var query = context.Orders
             .Include(order => order.Customer)
             .Include(order => order.Items)
+            .ThenInclude(item => item.Product)
+            .ThenInclude(product => product!.Images)
             .AsQueryable();
 
         if (!string.IsNullOrWhiteSpace(status))

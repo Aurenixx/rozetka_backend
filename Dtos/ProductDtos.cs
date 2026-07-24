@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Http;
 
 namespace backend_rozetka.Dtos;
 
@@ -18,6 +19,29 @@ public sealed record ProductUpdateRequest(
     [StringLength(100)] string? Brand,
     [Range(1, int.MaxValue)] int? CategoryId,
     bool? IsActive);
+
+public sealed class ProductCreateForm
+{
+    [Required, StringLength(160, MinimumLength = 2)] public string Name { get; set; } = string.Empty;
+    [StringLength(2000)] public string? Description { get; set; }
+    [Range(typeof(decimal), "0.01", "999999999")] public decimal Price { get; set; }
+    [Range(0, 1000000)] public int Stock { get; set; }
+    [Required, StringLength(100)] public string Brand { get; set; } = string.Empty;
+    [Range(1, int.MaxValue)] public int CategoryId { get; set; }
+    public IFormFile? MainImage { get; set; }
+}
+
+public sealed class ProductUpdateForm
+{
+    [StringLength(160, MinimumLength = 2)] public string? Name { get; set; }
+    [StringLength(2000)] public string? Description { get; set; }
+    [Range(typeof(decimal), "0.01", "999999999")] public decimal? Price { get; set; }
+    [Range(0, 1000000)] public int? Stock { get; set; }
+    [StringLength(100)] public string? Brand { get; set; }
+    [Range(1, int.MaxValue)] public int? CategoryId { get; set; }
+    public bool? IsActive { get; set; }
+    public IFormFile? MainImage { get; set; }
+}
 
 public sealed record ProductResponse(
     int Id,

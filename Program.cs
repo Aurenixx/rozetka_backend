@@ -1,5 +1,5 @@
-using System.Security.Claims;
 using System.Text;
+using System.IO;
 using backend_rozetka.Data;
 using backend_rozetka.Interfaces;
 using backend_rozetka.Services;
@@ -7,6 +7,9 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+
+System.Globalization.CultureInfo.DefaultThreadCurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+System.Globalization.CultureInfo.DefaultThreadCurrentUICulture = System.Globalization.CultureInfo.InvariantCulture;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -77,11 +80,18 @@ using (var scope = app.Services.CreateScope())
     await DbInitializer.SeedAsync(db);
 }
 
+// Ensure directory for product images exists
+var imagesPath = Path.Combine(app.Environment.ContentRootPath, "wwwroot", "images", "products");
+Directory.CreateDirectory(imagesPath);
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
+// Serve uploaded images from wwwroot
+app.UseStaticFiles();
 
 app.UseHttpsRedirection();
 app.UseAuthentication();

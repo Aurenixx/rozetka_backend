@@ -4,6 +4,7 @@ using backend_rozetka.Interfaces;
 using backend_rozetka.Mappings;
 using backend_rozetka.Models;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace backend_rozetka.Controllers;
@@ -50,12 +51,21 @@ public sealed class ProductsController(IProductsService productsService) : Contr
             return NotFound();
         }
 
+        // Hide inactive (soft-deleted) products from the public GET by id endpoint.
+        // The service methods used by admin endpoints (Update/Delete) still return
+        // the entity so admins can manage/reactivate products.
+        if (!product.IsActive)
+        {
+            return NotFound();
+        }
+
         return Ok(product.ToDetailResponse());
     }
 
     [HttpPost]
+    [Consumes("multipart/form-data")]
     [Authorize(Roles = "Admin")]
-    public async Task<ActionResult<ProductResponse>> Create([FromBody] ProductCreateRequest request)
+    public async Task<ActionResult<ProductResponse>> Create([FromForm] ProductCreateForm request)
     {
         if (!await productsService.CategoryExistsAsync(request.CategoryId))
         {
@@ -81,14 +91,21 @@ public sealed class ProductsController(IProductsService productsService) : Contr
 
         product = await productsService.AddProductAsync(product);
 
+        if (request.MainImage is not null)
+        {
+            await productsService.AddProductImageAsync(product.Id, request.MainImage, isMain: true);
+            product = await productsService.GetProductByIdAsync(product.Id) ?? product;
+        }
+
         return CreatedAtAction(nameof(GetById), new { id = product.Id }, product.ToResponse());
     }
 
     [HttpPut("{id:int}")]
+    [Consumes("multipart/form-data")]
     [Authorize(Roles = "Admin")]
     public async Task<ActionResult<ProductResponse>> Update(
         [FromRoute] int id,
-        [FromBody] ProductUpdateRequest request)
+        [FromForm] ProductUpdateForm request)
     {
         var product = await productsService.GetProductByIdAsync(id);
         if (product is null)
@@ -126,6 +143,12 @@ public sealed class ProductsController(IProductsService productsService) : Contr
         product.UpdatedAt = DateTime.UtcNow;
 
         await productsService.UpdateProductAsync(product);
+
+        if (request.MainImage is not null)
+        {
+            await productsService.AddProductImageAsync(product.Id, request.MainImage, isMain: true);
+        }
+
         product = await productsService.GetProductByIdAsync(id) ?? product;
 
         return Ok(product.ToResponse());
@@ -141,6 +164,10 @@ public sealed class ProductsController(IProductsService productsService) : Contr
             return NotFound();
         }
 
+        // To allow creating a new product with the same slug after soft-delete,
+        // update the slug of the soft-deleted product so the unique index on Slug
+        // does not block future inserts. Use a timestamp to avoid collisions.
+        product.Slug = product.Slug + "-deleted-" + product.Id + "-" + DateTime.UtcNow.ToString("yyyyMMddHHmmss");
         product.IsActive = false;
         product.UpdatedAt = DateTime.UtcNow;
         await productsService.UpdateProductAsync(product);

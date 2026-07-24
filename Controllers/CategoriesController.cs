@@ -5,12 +5,13 @@ using backend_rozetka.Mappings;
 using backend_rozetka.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Linq;
 
 namespace backend_rozetka.Controllers;
 
 [ApiController]
 [Route("api/categories")]
-public sealed class CategoriesController(ICategoriesService categoriesService) : ControllerBase
+public sealed class CategoriesController(ICategoriesService categoriesService, IProductsService productsService) : ControllerBase
 {
     [HttpGet]
     public async Task<ActionResult<IEnumerable<CategoryResponse>>> GetAll()
@@ -52,8 +53,6 @@ public sealed class CategoriesController(ICategoriesService categoriesService) :
         {
             Name = request.Name.Trim(),
             Slug = slug,
-            Description = request.Description?.Trim(),
-            ImageUrl = request.ImageUrl?.Trim(),
             ParentCategoryId = request.ParentCategoryId
         };
 
@@ -93,8 +92,6 @@ public sealed class CategoriesController(ICategoriesService categoriesService) :
 
         category.Name = request.Name.Trim();
         category.Slug = slug;
-        category.Description = request.Description?.Trim();
-        category.ImageUrl = request.ImageUrl?.Trim();
         category.ParentCategoryId = request.ParentCategoryId;
         category.UpdatedAt = DateTime.UtcNow;
 
@@ -113,9 +110,13 @@ public sealed class CategoriesController(ICategoriesService categoriesService) :
             return NotFound();
         }
 
-        if (category.Products.Count > 0 || category.SubCategories.Count > 0)
+        if (await categoriesService.HasProductsAsync(id) || await categoriesService.HasSubcategoriesAsync(id))
         {
-            return Conflict(new { message = "Category contains products or subcategories. Delete or move them first." });
+            // Fetch active products in this category (paging with large pageSize to return all)
+            var (products, _) = await productsService.GetProductsAsync(id, null, null, null, 1, 1000, null);
+            var blockingProducts = products.Select(p => new { p.Id, p.Name, p.IsActive }).ToList();
+            var blockingSubcategories = category.SubCategories?.Select(sc => new { sc.Id, sc.Name }).ToList();
+            return Conflict(new { message = "Category contains products or subcategories. Delete or move them first.", blockingProducts, blockingSubcategories });
         }
 
         await categoriesService.DeleteCategoryAsync(category);

@@ -16,14 +16,23 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="4b80f531-2e7e-4954-a3e4-8b90ddad3684" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Program.cs" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/Properties/launchSettings.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/appsettings.Development.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/appsettings.json" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend_rozetka.csproj" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend_rozetka.http" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/backend_rozetka.sln" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.backend_rozetka/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.backend_rozetka/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/indexLayout.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/projectSettingsUpdater.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Controllers/CategoriesController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Controllers/CategoriesController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Controllers/OrdersController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Controllers/OrdersController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Controllers/ProductsController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Controllers/ProductsController.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Dtos/CategoryDtos.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Dtos/CategoryDtos.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Dtos/OrderDtos.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Dtos/OrderDtos.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Dtos/ProductDtos.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Dtos/ProductDtos.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Interfaces/ICategoriesService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Interfaces/ICategoriesService.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Interfaces/IProductsService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Interfaces/IProductsService.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Program.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Program.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Services/CategoriesService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/CategoriesService.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Services/OrdersService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/OrdersService.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Services/ProductsService.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Services/ProductsService.cs" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -34,7 +43,7 @@
     <option name="firstShow" value="false" />
   </component>
   <component name="EmbeddingIndexingInfo">
-    <option name="cachedIndexableFilesCount" value="7" />
+    <option name="cachedIndexableFilesCount" value="31" />
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -43,25 +52,26 @@
     <commands />
     <urls />
   </component>
+  <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.209319656831811" />
-      <entry key="MS500" value="3.4674528332039656" />
-      <entry key="S2" value="6.255646746605494" />
-      <entry key="S5" value="7.5192672418193425" />
-      <entry key="S10" value="8.152530454118779" />
-      <entry key="S30" value="8.686779555914747" />
-      <entry key="S60" value="8.839000431846896" />
-      <entry key="M2" value="8.918356586190342" />
-      <entry key="M5" value="8.994919346581417" />
-      <entry key="M10" value="11.200971629473058" />
-      <entry key="M15" value="19.136393266301322" />
-      <entry key="M30" value="59.15244152761709" />
-      <entry key="H1" value="125.88424516323559" />
-      <entry key="H2" value="197.67889735082704" />
-      <entry key="H4" value="280.7375496946583" />
-      <entry key="D1" value="476.35911099153236" />
-      <entry key="W1" value="539.9821638546383" />
+      <entry key="MS100" value="1.0545682611666587" />
+      <entry key="MS500" value="2.4105916474880598" />
+      <entry key="S2" value="9.44481919145806" />
+      <entry key="S5" value="16.611330426944622" />
+      <entry key="S10" value="20.892954381448074" />
+      <entry key="S30" value="24.70438456820919" />
+      <entry key="S60" value="25.815064201959927" />
+      <entry key="M2" value="26.397850410010363" />
+      <entry key="M5" value="26.784288576778344" />
+      <entry key="M10" value="29.082228200599893" />
+      <entry key="M15" value="37.02554598045951" />
+      <entry key="M30" value="77.01716626829007" />
+      <entry key="H1" value="143.75000151822223" />
+      <entry key="H2" value="215.57593786457895" />
+      <entry key="H4" value="298.6653403442688" />
+      <entry key="D1" value="494.33893935999714" />
+      <entry key="W1" value="557.9789041419053" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -83,24 +93,27 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.1548490673809286" />
-      <entry key="MS500" value="3.431811849587317" />
-      <entry key="S2" value="6.239743028657369" />
-      <entry key="S5" value="7.5116410299966025" />
-      <entry key="S10" value="8.14839431799461" />
-      <entry key="S30" value="8.685308925565858" />
-      <entry key="S60" value="8.838251941025781" />
-      <entry key="M2" value="8.917978899857689" />
-      <entry key="M5" value="8.994767018612889" />
-      <entry key="M10" value="11.200879136956999" />
-      <entry key="M15" value="19.13629235709284" />
-      <entry key="M30" value="59.15229222414906" />
-      <entry key="H1" value="125.88408838791585" />
-      <entry key="H2" value="197.67877470687915" />
-      <entry key="H4" value="280.7374623653105" />
-      <entry key="D1" value="476.35908606885795" />
-      <entry key="W1" value="539.9821598099936" />
+      <entry key="MS100" value="0.9915008714588721" />
+      <entry key="MS500" value="2.383307466150192" />
+      <entry key="S2" value="9.400890149780361" />
+      <entry key="S5" value="16.572522046513306" />
+      <entry key="S10" value="20.866902769126924" />
+      <entry key="S30" value="24.693730750402395" />
+      <entry key="S60" value="25.809452190644574" />
+      <entry key="M2" value="26.39496984031434" />
+      <entry key="M5" value="26.783117612104444" />
+      <entry key="M10" value="29.081623534856522" />
+      <entry key="M15" value="37.02510309869909" />
+      <entry key="M30" value="77.01684579593464" />
+      <entry key="H1" value="143.74975909606178" />
+      <entry key="H2" value="215.57577236270734" />
+      <entry key="H4" value="298.6652315727771" />
+      <entry key="D1" value="494.33891086042945" />
+      <entry key="W1" value="557.9788995861371" />
     </decayedShown>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="Toolset" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 8,
@@ -131,7 +144,7 @@
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
     &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
     &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.editor&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;vcs.Git&quot;,
     &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
 }</component>
@@ -179,12 +192,23 @@
       <workItem from="1781828032978" duration="103000" />
       <workItem from="1781828171712" duration="12190000" />
       <workItem from="1781868828101" duration="1000" />
+      <workItem from="1781868888849" duration="1519000" />
+      <workItem from="1783517008965" duration="1762000" />
+      <workItem from="1783694012813" duration="87000" />
+      <workItem from="1783796131607" duration="88000" />
+      <workItem from="1783797708875" duration="91000" />
+      <workItem from="1783800295147" duration="711000" />
+      <workItem from="1784807207035" duration="4388000" />
+      <workItem from="1784820675204" duration="3155000" />
+      <workItem from="1784889096642" duration="30000" />
+      <workItem from="1784889734534" duration="1000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
+  <component name="UnityCheckinConfiguration" checkUnsavedScenes="true" />
   <component name="UnityProjectConfiguration" hasMinimizedUI="false" />
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />

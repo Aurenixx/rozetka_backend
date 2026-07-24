@@ -4,14 +4,10 @@ namespace backend_rozetka.Dtos;
 
 public sealed record CategoryCreateRequest(
     [Required, StringLength(120, MinimumLength = 2)] string Name,
-    [StringLength(1000)] string? Description,
-    [Url, StringLength(500)] string? ImageUrl,
     int? ParentCategoryId);
 
 public sealed record CategoryUpdateRequest(
     [Required, StringLength(120, MinimumLength = 2)] string Name,
-    [StringLength(1000)] string? Description,
-    [Url, StringLength(500)] string? ImageUrl,
     int? ParentCategoryId);
 
 public sealed record CategoryResponse(
